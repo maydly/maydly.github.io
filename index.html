@@ -1201,8 +1201,8 @@ html.mo .mv-now, html.mo .mv-now *, html.mo .mv-now::before, html.mo .mv-now::af
   <div class="form-wrap reveal">
     <div class="how">
       <div class="how-t">작성 방법, 딱 세 단계예요</div>
-      <p>아래 네 칸을 편하게 채워주세요. 다 적으시면 버튼 한 번으로 내용이 <b>자동으로 복사</b>돼요. 그다음 열리는 <b>카카오 채팅창에 붙여넣어</b> 주시면 제가 확인하고 안내드릴게요</p>
-      <div class="steps"><span><b>1</b> 아래 네 칸 작성하기</span><span><b>2</b> 버튼 누르기 <em>(자동 복사)</em></span><span><b>3</b> 카카오에 붙여넣기 <em>(길게 눌러 붙여넣기)</em></span></div>
+      <p>아래 세 칸을 편하게 채워주세요. 다 적으시면 버튼 한 번으로 내용이 <b>자동으로 복사</b>돼요. 그다음 열리는 <b>카카오 채팅창에 붙여넣어</b> 주시면 제가 확인하고 안내드릴게요</p>
+      <div class="steps"><span><b>1</b> 아래 세 칸 작성하기</span><span><b>2</b> 버튼 누르기 <em>(자동 복사)</em></span><span><b>3</b> 카카오에 붙여넣기 <em>(길게 눌러 붙여넣기)</em></span></div>
     </div>
 
     <div class="fg">
@@ -1222,12 +1222,6 @@ html.mo .mv-now, html.mo .mv-now *, html.mo .mv-now::before, html.mo .mv-now::af
       <div class="fg-label"><span class="fg-num">03</span> 인스타그램 계정</div>
       <div class="fg-help">아래 <b>계정 아이디만</b> 적어주시면 돼요 (예: maydly_u). 비공개면 개인 사진 몇 장도 함께 부탁드려요.</div>
       <div class="insta-group"><span class="insta-prefix">instagram.com/</span><input class="insta-handle" id="f-insta" type="text" placeholder="maydly_u" autocapitalize="off" autocorrect="off" spellcheck="false" oninput="renderInquiry()"></div>
-    </div>
-
-    <div class="fg">
-      <div class="fg-label"><span class="fg-num">04</span> maydly를 어떻게 알게 되셨어요?</div>
-      <div class="fg-help">편하게 적어주세요.</div>
-      <input class="inp" id="f-route" type="text" maxlength="200" oninput="renderInquiry()">
     </div>
 
     <div class="preview-cap">이 내용이 복사돼요 (카카오에 붙여넣기)</div>
@@ -1276,7 +1270,6 @@ html.mo .mv-now, html.mo .mv-now *, html.mo .mv-now::before, html.mo .mv-now::af
       h = h.replace(/^@+/,'').replace(/\/+$/,'').trim();
       return h;
     }
-    function route(){ return val('f-route'); }
     function instaUrl(){ var h = instaHandle(); return h ? 'https://www.instagram.com/' + h + '/' : ''; }
     function buildMessage(){
       var insta = instaUrl();
@@ -1284,7 +1277,6 @@ html.mo .mv-now, html.mo .mv-now *, html.mo .mv-now::before, html.mo .mv-now::af
       lines.push('· 성함 : ' + (val('f-name') || '(미입력)'));
       lines.push('· 남기고 싶은 나 : ' + (val('f-keep') || '(미입력)'));
       lines.push('· 인스타 : ' + (insta || '(미입력)'));
-      lines.push('· 알게 된 경로 : ' + (route() || '(미입력)'));
       return lines.join('\n');
     }
     window.renderInquiry = function(){
@@ -1295,8 +1287,7 @@ html.mo .mv-now, html.mo .mv-now *, html.mo .mv-now::before, html.mo .mv-now::af
       var html = '안녕하세요, maydly 문의드려요 :)\n'
         + line('성함', val('f-name')) + '\n'
         + line('남기고 싶은 나', val('f-keep')) + '\n'
-        + line('인스타', instaUrl()) + '\n'
-        + line('알게 된 경로', route());
+        + line('인스타', instaUrl());
       var p = document.getElementById('inquiry-preview');
       if(p) p.innerHTML = html;
     };
@@ -1318,8 +1309,8 @@ html.mo .mv-now, html.mo .mv-now *, html.mo .mv-now::before, html.mo .mv-now::af
     window.copyInquiry = function(){
       var msg = buildMessage();
       try{
-        if(window.saveInquiry && (val('f-name') || val('f-keep') || instaHandle() || route())){
-          window.saveInquiry(val('f-name'), val('f-keep'), instaHandle(), route());
+        if(window.saveInquiry && (val('f-name') || val('f-keep') || instaHandle())){
+          window.saveInquiry(val('f-name'), val('f-keep'), instaHandle());
         }
       }catch(e){}
       if(navigator.clipboard && navigator.clipboard.writeText){
@@ -1340,9 +1331,9 @@ html.mo .mv-now, html.mo .mv-now *, html.mo .mv-now::before, html.mo .mv-now::af
   const app = initializeApp({ apiKey:"AIzaSyBfyRE7CNENjgSfe25xHAdr87gOllpYtvM", authDomain:"subin-routine.firebaseapp.com", projectId:"subin-routine" });
   const db = getFirestore(app);
   const COLLECTION = "maydly_inquiries_test"; // 기존 문의 누적 컬렉션(옛 라이브와 동일) — 260829 복귀
-  window.saveInquiry = function(name, keep, instaHandle, route){
+  window.saveInquiry = function(name, keep, instaHandle){
     return addDoc(collection(db, COLLECTION), {
-        name: name||"", keep: keep||"", insta: instaHandle||"", route: route||"",
+        name: name||"", keep: keep||"", insta: instaHandle||"",
         status: "신규", source: "maydly_form", ts: serverTimestamp()
       }).catch(function(){ /* 저장 실패해도 카카오 복사는 진행 */ });
   };
