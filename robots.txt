@@ -1,4 +1,12 @@
-User-agent: *
+# 카톡 링크 미리보기 로봇은 어디든 볼 수 있게 (시안·캘린더 링크 미리보기 유지)
+User-agent: kakaotalk-scrap
+User-agent: facebookexternalhit
 Allow: /
+
+# 검색 로봇: 브랜드 사이트(/brand/)만 — 맨 앞 페이지는 소유확인용으로 열어 두되 그 페이지는 noindex
+User-agent: *
+Allow: /$
+Allow: /brand/
+Disallow: /
 
 Sitemap: https://maydly.github.io/brand/sitemap.xml
